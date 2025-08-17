@@ -1,0 +1,46 @@
+﻿<Window x:Class="FileExtensionDetetor.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:self="clr-namespace:FileExtensionDetetor"
+        Title="文件识别" Height="450" Width="800">
+    <Grid>
+        <Grid x:Name="mainwindow" AllowDrop="True" Drop="mainwindow_Drop">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="413*"/>
+                <RowDefinition Height="22*"/>
+            </Grid.RowDefinitions>
+            <Button x:Name="detect" Content="检测" Margin="10,0,0,10" Click="detect_Click" Height="24" VerticalAlignment="Bottom" Grid.RowSpan="2" HorizontalAlignment="Left" Width="176"/>
+            <Button x:Name="Sha256Detect" Content="校验" HorizontalAlignment="Left" Margin="200,0,0,10" Grid.RowSpan="2" Width="154" Height="24" VerticalAlignment="Bottom" Click="Sha256Detect_Click"/>
+            <Button x:Name="ClearFile" Content="清空" Margin="0,0,10,10" Height="24" VerticalAlignment="Bottom" Grid.RowSpan="2" HorizontalAlignment="Right" Width="165" Click="ClearFile_Click"/>
+            <Button x:Name="DeleteFile" Content="删除" Margin="0,0,188,10" VerticalAlignment="Bottom" Height="24" Click="DeleteFile_Click" Grid.RowSpan="2" HorizontalAlignment="Right" Width="153"/>
+            <TreeView x:Name="AllFiles" Margin="0,0,0,17">
+                <TreeView.Resources>
+                    <HierarchicalDataTemplate DataType="{x:Type self:FileTypeInfo}" ItemsSource="{Binding ShowResult}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{Binding FilePath}" />
+                            <TextBlock Text=" [" Foreground="Blue" />
+                            <TextBlock Text="{Binding ShowResult.Count}" Foreground="Blue" />
+                            <TextBlock Text="]" Foreground="Blue" />
+                        </StackPanel>
+                    </HierarchicalDataTemplate>
+                    <HierarchicalDataTemplate DataType="{x:Type self:FileResult}" ItemsSource="{Binding ShowDetails}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text=" [" Foreground="Blue" />
+                            <TextBlock Text="{Binding Percent}" Foreground="Blue" />
+                            <TextBlock Text="%]" Foreground="Blue" />
+                            <TextBlock Text="{Binding FileType}" Foreground="Green" />
+                        </StackPanel>
+                    </HierarchicalDataTemplate>
+                    <DataTemplate DataType="{x:Type self:FileResultDetail}">
+                        <StackPanel Orientation="Vertical">
+                            <TextBlock Text="{Binding Extension, StringFormat='后缀: {0}'}" Foreground="Red" />
+                            <TextBlock Text="{Binding Points, StringFormat='点数: {0}'}" />
+                        </StackPanel>
+                    </DataTemplate>
+                </TreeView.Resources>
+            </TreeView>
+        </Grid>
+    </Grid>
+</Window>
