@@ -202,6 +202,11 @@ namespace FileExtensionDetetor
                 }
                 AllFileResult[] results = TrIDHelper.IdentifyFile(item.FilePath);
                 item.ShowResult.Clear();
+                if (results.Length == 0)
+                {
+                    MessageBox.Show($"无法识别文件类型: {Path.GetFileName(item.FilePath)}, 可能是文本文件.");
+                    return;
+                }
                 foreach (AllFileResult r in results)
                 {
                     FileResultDetail fileResultDetail = new FileResultDetail
